@@ -1,0 +1,16 @@
+# Node
+node_modules/
+*/node_modules/
+*.log
+
+# Env
+*.env
+backend/.env
+
+# Build outputs
+backend/dist/
+frontend/.next/
+frontend/out/
+
+# Misc
+.DS_Store

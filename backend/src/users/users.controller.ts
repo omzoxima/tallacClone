@@ -8,6 +8,7 @@ export class UsersController {
   constructor(private users: UsersService) {}
 
   @Post('create-invite')
+  @UseGuards(JwtAuthGuard)
   async createInvite(
     @Body()
     body: {
@@ -18,8 +19,17 @@ export class UsersController {
       territory?: string;
       role?: Role;
     },
+    @Req() req: any
   ) {
-    return this.users.createInvite(body);
+    const userRole = req.user?.role;
+    const userId = req.user?.userId;
+    
+    // Check if user has permission to create invites
+    if (userRole === 'corporate_admin' || userRole === 'territory_admin') {
+      return this.users.createInvite(body, userId, userRole);
+    } else {
+      throw new Error('Insufficient permissions to create user invites');
+    }
   }
 
   @Post('set-password')
@@ -48,7 +58,18 @@ export class UsersController {
   }
 
   @Get()
-  async list() {
-    return this.users.findAll();
+  @UseGuards(JwtAuthGuard)
+  async list(@Req() req: any) {
+    const role = req.user?.role;
+    const userId = req.user?.userId;
+    return this.users.findAll(role, userId);
+  }
+
+  @Get('dashboard-stats')
+  @UseGuards(JwtAuthGuard)
+  async getDashboardStats(@Req() req: any) {
+    const role: string = req.user?.role;
+    const userId: string = req.user?.userId;
+    return this.users.getDashboardStats(role, userId);
   }
 }

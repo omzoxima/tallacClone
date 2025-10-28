@@ -1,0 +1,6 @@
+name,region,doingBusinessAs,status,territoryOwner,mobile,address,territoryManager,email,mapAddress
+North Region Territory,Northeast,,Active,Territory Owner 1,+1-555-0101,123 Main St, Boston MA 02101,Manager 1,manager1@example.com,"123 Main St, Boston, MA 02101"
+South Region Territory,Southeast,,Active,Territory Owner 2,+1-555-0102,456 Oak Ave, Atlanta GA 30309,Manager 2,manager2@example.com,"456 Oak Ave, Atlanta, GA 30309"
+East Region Territory,East,,Active,Territory Owner 3,+1-555-0103,789 Pine Rd, New York NY 10001,Manager 3,manager3@example.com,"789 Pine Rd, New York, NY 10001"
+West Region Territory,West,,Active,Territory Owner 4,+1-555-0104,321 Elm St, Los Angeles CA 90001,Manager 4,manager4@example.com,"321 Elm St, Los Angeles, CA 90001"
+

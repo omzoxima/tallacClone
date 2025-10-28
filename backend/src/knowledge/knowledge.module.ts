@@ -6,7 +6,8 @@ import { KnowledgeController } from './knowledge.controller';
 
 @Module({
   imports: [TypeOrmModule.forFeature([Knowledge])],
-  providers: [KnowledgeService],
   controllers: [KnowledgeController],
+  providers: [KnowledgeService],
+  exports: [KnowledgeService],
 })
 export class KnowledgeModule {}

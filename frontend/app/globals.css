@@ -3,3 +3,391 @@ body {
   margin: 0;
   padding: 0;
 }
+
+/* Loading spinner animation */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Enhanced form elements with modern styling */
+input, select, textarea {
+  padding: 14px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 15px;
+  transition: all 0.2s ease;
+  background-color: #fafafa;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #374151;
+  font-size: 14px;
+}
+
+/* Modern form row spacing */
+.form-row {
+  margin-bottom: 24px;
+}
+
+.form-row-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+/* Enhanced button styles */
+button {
+  transition: all 0.2s ease;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Modern card styling */
+.modern-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e5e7eb;
+  padding: 40px;
+}
+
+/* Section dividers */
+.section-divider {
+  margin: 40px 0;
+  padding-bottom: 24px;
+  border-bottom: 2px solid #f3f4f6;
+}
+
+/* Modern table styling */
+.modern-table {
+  border: 2px solid #e5e7eb;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.modern-table-header {
+  display: grid;
+  background-color: #f8fafc;
+  padding: 16px 20px;
+  border-bottom: 2px solid #e5e7eb;
+  font-weight: 700;
+  font-size: 14px;
+  color: #374151;
+}
+
+.modern-table-row {
+  display: grid;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f3f4f6;
+  align-items: center;
+}
+
+.modern-table-row:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.modern-table-row:last-child {
+  border-bottom: none;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Mobile First Approach */
+@media (max-width: 640px) {
+  /* Mobile styles */
+  .modern-card {
+    padding: 20px;
+    margin: 16px;
+    border-radius: 12px;
+  }
+  
+  .form-row-two-col {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .modern-table-header,
+  .modern-table-row {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+  
+  /* Dashboard responsive */
+  .dashboard-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+  
+  .dashboard-main-content {
+    padding: 16px !important;
+  }
+  
+  /* Hide less important columns on mobile */
+  .mobile-hide {
+    display: none;
+  }
+  
+  /* Stack buttons vertically on mobile */
+  .button-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .button-stack button {
+    width: 100%;
+  }
+}
+
+/* Tablet styles */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .modern-card {
+    padding: 30px;
+    margin: 20px;
+  }
+  
+  .form-row-two-col {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20px !important;
+  }
+  
+  .dashboard-main-content {
+    padding: 20px !important;
+  }
+}
+
+/* Desktop styles */
+@media (min-width: 1025px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important;
+    gap: 24px !important;
+  }
+  
+  .dashboard-main-content {
+    padding: 24px 32px !important;
+  }
+  
+  /* Three column layout for large screens */
+  .dashboard-three-col {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+  }
+  
+  .dashboard-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}
+
+/* Extra large screens */
+@media (min-width: 1440px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  
+  .dashboard-main-content {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+}
+
+/* Responsive table */
+@media (max-width: 768px) {
+  .responsive-table {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .responsive-table table {
+    min-width: 600px;
+  }
+  
+  /* Make table cells stack on very small screens */
+  .table-mobile-stack {
+    display: block;
+  }
+  
+  .table-mobile-stack tr {
+    display: block;
+    margin-bottom: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+  }
+  
+  .table-mobile-stack td {
+    display: block;
+    padding: 8px 0;
+    border: none;
+  }
+  
+  .table-mobile-stack td:before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: #374151;
+  }
+}
+
+/* Responsive navigation */
+@media (max-width: 768px) {
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .mobile-nav a {
+    padding: 12px 16px;
+    text-align: center;
+    border-radius: 8px;
+    background-color: #f3f4f6;
+  }
+}
+
+/* Responsive forms */
+@media (max-width: 640px) {
+  input, select, textarea {
+    padding: 12px 14px;
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+  
+  .form-row {
+    margin-bottom: 20px;
+  }
+  
+  /* Stack form elements vertically */
+  .form-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+/* Responsive modals and overlays */
+@media (max-width: 640px) {
+  .modal-content {
+    margin: 16px;
+    padding: 20px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+  }
+  
+  .dropdown-menu {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-height: 50vh;
+    border-radius: 16px 16px 0 0;
+  }
+}
+
+/* Touch-friendly interactions */
+@media (hover: none) and (pointer: coarse) {
+  button, a, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Remove hover effects on touch devices */
+  button:hover {
+    transform: none;
+  }
+  
+  /* Increase touch targets */
+  .touch-target {
+    padding: 16px;
+    margin: 8px 0;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .high-dpi-text {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .dark-mode {
+    background-color: #1f2937;
+    color: #f9fafb;
+  }
+  
+  .dark-mode .modern-card {
+    background-color: #374151;
+    border-color: #4b5563;
+  }
+  
+  .dark-mode input, .dark-mode select, .dark-mode textarea {
+    background-color: #374151;
+    border-color: #4b5563;
+    color: #f9fafb;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .pulse {
+    animation: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .modern-card {
+    box-shadow: none;
+    border: 1px solid #000;
+  }
+  
+  .dashboard-main-content {
+    padding: 0;
+  }
+}

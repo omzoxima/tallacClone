@@ -1,0 +1,7 @@
+firstName,lastName,company,email,phone,status,assignedUserId
+John,Doe,Acme Corporation,john.doe@acme.com,+1-555-1001,new,
+Jane,Smith,Tech Solutions Inc,jane.smith@techsolutions.com,+1-555-1002,new,
+Michael,Johnson,Global Enterprises,michael.j@global.com,+1-555-1003,contacted,
+Sarah,Williams,Innovate LLC,sarah.w@innovate.com,+1-555-1004,qualified,
+David,Brown,Startup Co,david.b@startup.com,+1-555-1005,new,
+
